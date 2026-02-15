@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can we watch Sacred Games today?</title>
+<style>
+  body {
+    background: #ffe6e6;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin: 0;
+  }
+  h1 {
+    color: #ff3366;
+    font-size: 2em;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .btn {
+    padding: 20px 40px;
+    font-size: 1.3em;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    background: #ff3366;
+    color: white;
+    transition: all 0.3s ease;
+    margin: 10px;
+  }
+  .btn:hover {
+    transform: scale(1.1);
+    background: #ff1a75;
+  }
+  .food-options {
+    display: none;
+    text-align: center;
+    margin-top: 30px;
+  }
+  .food-options button {
+    background: #ff6699;
+    margin: 5px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 15px;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+  }
+  .hearts {
+    position: absolute;
+    color: #ff3366;
+    font-size: 2em;
+    animation: float 2s infinite;
+  }
+  @keyframes float {
+    0% { transform: translateY(0); opacity:1;}
+    50% { transform: translateY(-30px); opacity:0.5;}
+    100% { transform: translateY(0); opacity:1;}
+  }
+</style>
+</head>
+<body>
+
+<h1>Can we watch <span style="color:#ff1a75">Sacred Games</span> today? 💖</h1>
+
+<!-- Two options on home screen -->
+<button id="yesBtn" class="btn">Yes 😍</button>
+<button id="otherBtn" class="btn">Not hungry… 😅</button>
+
+<div class="food-options" id="foodOptions">
+  <h2>Yay! What should we eat together? 🍴</h2>
+  <button>Momo 🥟</button>
+  <button>Chow Mein 🍜</button>
+  <button>Sushi 🍣</button>
+  <button>Fish 🐟</button>
+  <button>Pizza 🍕</button>
+  <button>Fulki 🌽</button>
+  <button>Dahi Puri 🥗</button>
+  <button>Rasmalai 🍨</button>
+</div>
+
+<script>
+const yesBtn = document.getElementById('yesBtn');
+const otherBtn = document.getElementById('otherBtn');
+const foodOptions = document.getElementById('foodOptions');
+
+// List of playful "other" messages
+const otherMessages = [
+  "Not hungry… 😅",
+  "Next time maybe… 💌",
+  "Not today… 🌙",
+  "Jheu laxa… 🫣",
+  "Khanna… 🍴",
+  "Sleep first? 😴",
+  "Rain check? 🌧️",
+  "Only if you smile 😘"
+];
+
+let otherIndex = 0;
+
+// Update OTHER button text every time it's clicked
+otherBtn.addEventListener('click', () => {
+  otherBtn.innerText = otherMessages[otherIndex];
+  otherIndex = (otherIndex + 1) % otherMessages.length;
+});
+
+// YES button click → show food options + hearts
+yesBtn.addEventListener('click', () => {
+  foodOptions.style.display = 'block';
+  spawnHearts();
+});
+
+// Optional: make buttons float randomly
+function floatButton(btn) {
+  setInterval(() => {
+    const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - btn.offsetHeight - 50) + 50;
+    btn.style.position = 'absolute';
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+  }, 2000);
+}
+
+// Float both buttons
+floatButton(yesBtn);
+floatButton(otherBtn);
+
+// Hearts animation
+function spawnHearts() {
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'hearts';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    heart.innerHTML = '❤️';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }
+}
+</script>
+
+</body>
+</html>
